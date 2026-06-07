@@ -3,6 +3,7 @@ import { VoiceRecognitionService } from './services/voice-recognition.service';
 import { ToggleRecognition } from './components/toggle-recognition/toggle-recognition';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { FlashcardEditor } from './components/flashcard-editor/flashcard-editor';
 
 @Component({
   selector: 'app-root',
@@ -10,7 +11,8 @@ import { MatToolbarModule } from '@angular/material/toolbar';
   styleUrl: './app.scss',
   imports: [
     ToggleRecognition,
-    MatToolbarModule
+    MatToolbarModule,
+    FlashcardEditor
   ],
 })
 export class App {

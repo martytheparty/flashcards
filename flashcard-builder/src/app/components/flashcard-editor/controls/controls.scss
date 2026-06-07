@@ -1,0 +1,13 @@
+button {
+    margin: 3px;
+
+    &.prompt.prompt-button {
+        border-color: green;
+        background-color: #CCC;
+    }
+
+    &.response.response-button {
+        border-color: green;
+        background-color: #CCC;
+    }
+}

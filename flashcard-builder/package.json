@@ -16,7 +16,12 @@
     "pwInstall": "npm install -D @vitest/browser-playwright playwright",
     "vsInterfaces": "ng g i interfaces/voiceRecognition.interfaces",
     "vsEnums": "ng g i enums/voiceRecognition.enums",
-    "resultsComponent": "ng g c components/results"
+    "resultsComponent": "ng g c components/results",
+    "flashcard-editor": "ng g c components/flashcard-editor",
+    "flashcard-prompt": "ng g c components/flashcard-editor/prompt",
+    "flashcard-response": "ng g c components/flashcard-editor/response",
+    "flashcard-editor-controls": "ng g c components/flashcard-editor/controls",
+    "commandPublishService": "ng g s services/commandPublish.service"
   },
   "prettier": {
     "printWidth": 100,

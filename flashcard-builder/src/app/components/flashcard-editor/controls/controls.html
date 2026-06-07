@@ -1,0 +1,17 @@
+<mat-toolbar>
+    <button 
+    [class]="commandPublishService.commandMessage()"
+    class="prompt-button" 
+    matButton="outlined" 
+    (click)="selectPrompt()"
+    >Select Prompt</button>
+    <button
+    [class]="commandPublishService.commandMessage()"
+    class="response-button" 
+    (click)="selectResponse()"
+    matButton="outlined"
+    >Select Response</button>
+    <button matButton="outlined">Create Response</button>
+    <button matButton="outlined">Import</button>
+    <button matButton="outlined">Export</button>
+</mat-toolbar>

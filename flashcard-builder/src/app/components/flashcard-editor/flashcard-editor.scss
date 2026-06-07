@@ -1,0 +1,39 @@
+.flashcard-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 6px 16px; /* 👈 adds left/right space */
+
+  .panel {
+    width: 100%;
+    display: block; /* ensures proper layout for custom elements */
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: #fff;
+
+    box-sizing: border-box; /* important so padding doesn’t overflow */
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .panel:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .prompt-panel.panel.prompt {
+    border: 2px solid green;
+  }
+
+  .response-panel.response {
+    border: 2px solid green;
+  }
+}
+
+@media (min-width: 600px) {
+  .flashcard-container {
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+  }
+}

@@ -61,6 +61,7 @@ export class VoiceRecognitionService {
 
         this.voiceRecognitionResultSignal.set(lastResult);
         this.voiceRecognitionTranscriptsSignal.set(transcripts);
+        console.log("last result",lastResult);
     };
 
 
