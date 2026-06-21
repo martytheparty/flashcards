@@ -1,6 +1,7 @@
 import {
   inject,
-  Component
+  Component,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Prompt } from './prompt/prompt';
 import { Response} from './response/response';
@@ -15,6 +16,7 @@ import { CommandPublishService } from '../../services/command-publish.service';
     Controls
 ],
   templateUrl: './flashcard-editor.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './flashcard-editor.scss',
 })
 export class FlashcardEditor {

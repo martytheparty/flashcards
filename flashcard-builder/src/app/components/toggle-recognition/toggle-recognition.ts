@@ -1,4 +1,4 @@
-import { Component, inject, effect } from '@angular/core';
+import { Component, inject, effect, ChangeDetectionStrategy } from '@angular/core';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { VoiceRecognitionService } from '../../services/voice-recognition.service';
@@ -12,6 +12,7 @@ import { ChangeDetectorRef } from '@angular/core';
     MatIconModule
   ],
   templateUrl: './toggle-recognition.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './toggle-recognition.scss',
 })
 export class ToggleRecognition {
