@@ -21,7 +21,8 @@
     "flashcard-prompt": "ng g c components/flashcard-editor/prompt",
     "flashcard-response": "ng g c components/flashcard-editor/response",
     "flashcard-editor-controls": "ng g c components/flashcard-editor/controls",
-    "commandPublishService": "ng g s services/commandPublish.service"
+    "commandPublishService": "ng g s services/commandPublish.service",
+    "ng-update-22": "ng update @angular/core@22 @angular/cli@22 @angular/material@22"
   },
   "prettier": {
     "printWidth": 100,
