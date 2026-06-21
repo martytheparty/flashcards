@@ -1,6 +1,7 @@
 import {
   inject,
-  Component
+  Component,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,6 +16,7 @@ import { CommandPublishService } from '../../../services/command-publish.service
     MatToolbarModule
   ],
   templateUrl: './controls.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './controls.scss',
 })
 export class Controls {

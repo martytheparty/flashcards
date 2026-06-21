@@ -1,6 +1,7 @@
 import {
   inject,
-  Component
+  Component,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { CommandPublishService } from '../../../services/command-publish.service';
@@ -9,6 +10,7 @@ import { CommandPublishService } from '../../../services/command-publish.service
   selector: 'app-response',
   imports: [],
   templateUrl: './response.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './response.scss',
 })
 export class Response {

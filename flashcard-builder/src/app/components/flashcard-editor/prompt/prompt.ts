@@ -2,7 +2,8 @@ import {
   inject,
   Component,
   effect,
-  AfterViewInit
+  AfterViewInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { CommandPublishService } from '../../../services/command-publish.service';
@@ -12,6 +13,7 @@ import { VoiceRecognitionService } from '../../../services/voice-recognition.ser
   selector: 'app-prompt',
   imports: [],
   templateUrl: './prompt.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './prompt.scss',
 })
 export class Prompt implements AfterViewInit {
