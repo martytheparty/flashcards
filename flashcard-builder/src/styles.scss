@@ -36,3 +36,13 @@ body {
   height: 100%;
 }
 /* You can add global styles to this file, and also import other style files */
+
+.gatherer {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+
+  app-gatherer-controls {
+    margin-top: auto;
+  }
+}

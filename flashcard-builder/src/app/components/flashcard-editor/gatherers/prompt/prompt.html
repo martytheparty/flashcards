@@ -1,0 +1,17 @@
+<div class="gatherer">
+        <div>
+            {{ gathererControlsPublishService.gathererControlMessage() }}
+            ( clear count: {{ gathererControlsPublishService.clearCommandCount() }} )
+        </div>
+
+        <app-gatherer-editor-component></app-gatherer-editor-component>
+    @if (
+        this.voiceRecognitionService.voiceRecognitionTranscriptsSignal().length > 0
+    ) {
+        <app-gatherer-viewer-component [userText]="currentVoiceText"></app-gatherer-viewer-component>
+    }
+    <app-gatherer-controls></app-gatherer-controls>
+</div>
+
+
+    

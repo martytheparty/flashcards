@@ -1,0 +1,14 @@
+<button 
+    matButton="outlined"
+    (click)="clearInformation()"
+    >clear</button>
+
+<button 
+    matButton="outlined"
+    (click)="toggleControl()"
+    >{{ this.gathererControlsPublishService.gathererControlMessage() }}</button>
+
+<button 
+    matButton="outlined"
+    (click)="toggleManualEditControl()"
+    >Manual Edit</button>

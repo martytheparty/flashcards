@@ -22,7 +22,12 @@
     "flashcard-response": "ng g c components/flashcard-editor/response",
     "flashcard-editor-controls": "ng g c components/flashcard-editor/controls",
     "commandPublishService": "ng g s services/commandPublish.service",
-    "ng-update-22": "ng update @angular/core@22 @angular/cli@22 @angular/material@22"
+    "ng-update-22": "ng update @angular/core@22 @angular/cli@22 @angular/material@22",
+    "gathererControlsComponent": "ng g c components/flashcard-editor/gatherers/gatherer-controls",
+    "gathererControlsService": "ng g s services/gathererControlsPublish.service",
+    "gathererControlsTypes": "ng g i types/types/gathererControls.types",
+    "gathererViewerComponent": "ng g c components/flashcard-editor/gatherers/viewer-component",
+    "gathererEditorComponent": "ng g c components/flashcard-editor/gatherers/editor-component"
   },
   "prettier": {
     "printWidth": 100,
