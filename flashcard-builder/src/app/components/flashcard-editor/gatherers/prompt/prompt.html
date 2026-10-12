@@ -4,7 +4,9 @@
             ( clear count: {{ gathererControlsPublishService.clearCommandCount() }} )
         </div>
 
-        <app-gatherer-editor-component></app-gatherer-editor-component>
+        <app-gatherer-editor-component
+        [userText]="currentVoiceText" 
+        [class]="{'hidden': !gathererControlsPublishService.manualEditModeSignal()}"></app-gatherer-editor-component>
     @if (
         this.voiceRecognitionService.voiceRecognitionTranscriptsSignal().length > 0
     ) {

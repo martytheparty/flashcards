@@ -11,4 +11,10 @@
 <button 
     matButton="outlined"
     (click)="toggleManualEditControl()"
-    >Manual Edit</button>
+    >
+    @if (this.gathererControlsPublishService.manualEditModeSignal()){
+        <span>x</span>
+    }
+    
+    Manual Edit
+</button>

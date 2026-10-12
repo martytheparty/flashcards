@@ -36,7 +36,9 @@ export class GathererControls {
     }
 
     toggleManualEditControl(): void {
-      console.log("TOGGLE EDIT CONTROL");
+      // do not called this from an effect or from something that is called from an effect
+      const newMode = !this.gathererControlsPublishService.manualEditModeSignal();
+      this.gathererControlsPublishService.publishManualEditMode(newMode);
     }
 
 }

@@ -5,8 +5,11 @@ import { GathererCommandType, GATHERER_COMMANDS } from '../types/types/gatherer-
 export class GathererControlsPublishService {
   gathererControlMessage: WritableSignal<GathererCommandType> = signal(GATHERER_COMMANDS.APPEND);
   
-  _clearCommandCount: WritableSignal<number> = signal(0);
+  private _clearCommandCount: WritableSignal<number> = signal(0);
   readonly clearCommandCount: Signal<number> = this._clearCommandCount.asReadonly();
+
+  private _manualEditMode: WritableSignal<boolean> = signal(false);
+  readonly manualEditModeSignal: Signal<boolean> = this._manualEditMode.asReadonly();
 
   // add a new signal for manual edit
 
@@ -18,5 +21,9 @@ export class GathererControlsPublishService {
   incrementClearCount(): void {
     this._clearCommandCount.update(value => value + 1);
   }
+
+  publishManualEditMode(open: boolean): void {
+    this._manualEditMode.set(open);
+  }  
 
 }

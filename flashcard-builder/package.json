@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "ng serve --no-hmr",
     "build": "ng build",
     "build-ilm": "ng build -c ilikeemail",
     "build-github": "ng build -c github",
@@ -27,7 +27,8 @@
     "gathererControlsService": "ng g s services/gathererControlsPublish.service",
     "gathererControlsTypes": "ng g i types/types/gathererControls.types",
     "gathererViewerComponent": "ng g c components/flashcard-editor/gatherers/viewer-component",
-    "gathererEditorComponent": "ng g c components/flashcard-editor/gatherers/editor-component"
+    "gathererEditorComponent": "ng g c components/flashcard-editor/gatherers/editor-component",
+    "install-monaco-editor": "npm install monaco-editor"
   },
   "prettier": {
     "printWidth": 100,
@@ -52,6 +53,7 @@
     "@angular/material": "^22.0.2",
     "@angular/platform-browser": "^22.0.2",
     "@angular/router": "^22.0.2",
+    "monaco-editor": "^0.56.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

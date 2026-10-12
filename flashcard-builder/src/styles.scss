@@ -41,6 +41,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 300px;
+  position: relative;
 
   app-gatherer-controls {
     margin-top: auto;
