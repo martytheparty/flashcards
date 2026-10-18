@@ -8,13 +8,3 @@
     (click)="toggleControl()"
     >{{ this.gathererControlsPublishService.gathererControlMessage() }}</button>
 
-<button 
-    matButton="outlined"
-    (click)="toggleManualEditControl()"
-    >
-    @if (this.gathererControlsPublishService.manualEditModeSignal()){
-        <span>x</span>
-    }
-    
-    Manual Edit
-</button>

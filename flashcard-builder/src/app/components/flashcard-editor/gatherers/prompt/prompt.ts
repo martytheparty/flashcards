@@ -11,7 +11,6 @@ import { VoiceRecognitionService } from '../../../../services/voice-recognition.
 import { GathererControls } from '../gatherer-controls/gatherer-controls';
 import { GathererControlsPublishService } from '../../../../services/gatherer-controls-publish.service';
 import { GATHERER_COMMANDS } from '../../../../types/types/gatherer-controls.types';
-import { GathererViewerComponent } from '../viewer-component/viewer-component';
 import { GathererEditorComponent } from '../editor-component/editor-component';
 
 @Component({
@@ -21,7 +20,6 @@ import { GathererEditorComponent } from '../editor-component/editor-component';
   ],
   imports: [
     GathererControls,
-    GathererViewerComponent,
     GathererEditorComponent
   ],
   templateUrl: './prompt.html',

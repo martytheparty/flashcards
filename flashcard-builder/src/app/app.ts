@@ -4,6 +4,7 @@ import { ToggleRecognition } from './components/toggle-recognition/toggle-recogn
 
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { FlashcardEditor } from './components/flashcard-editor/flashcard-editor';
+import { CardListTableComponent } from './components/flashcard-list/card-list-table-component/card-list-table-component';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +14,8 @@ import { FlashcardEditor } from './components/flashcard-editor/flashcard-editor'
   imports: [
     ToggleRecognition,
     MatToolbarModule,
-    FlashcardEditor
+    FlashcardEditor,
+    CardListTableComponent
   ],
 })
 export class App {

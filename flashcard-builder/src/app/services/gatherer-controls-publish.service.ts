@@ -8,7 +8,7 @@ export class GathererControlsPublishService {
   private _clearCommandCount: WritableSignal<number> = signal(0);
   readonly clearCommandCount: Signal<number> = this._clearCommandCount.asReadonly();
 
-  private _manualEditMode: WritableSignal<boolean> = signal(false);
+  private _manualEditMode: WritableSignal<boolean> = signal(true);
   readonly manualEditModeSignal: Signal<boolean> = this._manualEditMode.asReadonly();
 
   // add a new signal for manual edit

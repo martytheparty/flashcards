@@ -1,6 +1,8 @@
 import { Injectable, Signal, signal, WritableSignal } from '@angular/core';
 import { VoiceStateEnum } from '../types/enums/voice-recognition.enums';
 
+// This is where Voice API Interface Code Goes
+
 declare var webkitSpeechRecognition: any;
 declare var SpeechRecognition: any;
 

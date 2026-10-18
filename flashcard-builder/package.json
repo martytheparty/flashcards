@@ -28,7 +28,9 @@
     "gathererControlsTypes": "ng g i types/types/gathererControls.types",
     "gathererViewerComponent": "ng g c components/flashcard-editor/gatherers/viewer-component",
     "gathererEditorComponent": "ng g c components/flashcard-editor/gatherers/editor-component",
-    "install-monaco-editor": "npm install monaco-editor"
+    "install-monaco-editor": "npm install monaco-editor",
+    "cardListComponent": "ng g c components/flashcard-list/card-list-table-component",
+    "flashcardService": "ng g s services/flashcard.service"
   },
   "prettier": {
     "printWidth": 100,

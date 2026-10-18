@@ -10,5 +10,5 @@ import {
   styleUrl: './viewer-component.scss',
 })
 export class GathererViewerComponent {
-  userText = input.required<string>();
+
 }

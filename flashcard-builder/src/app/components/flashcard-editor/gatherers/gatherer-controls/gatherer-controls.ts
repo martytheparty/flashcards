@@ -35,10 +35,10 @@ export class GathererControls {
       this.gathererControlsPublishService.incrementClearCount();
     }
 
-    toggleManualEditControl(): void {
-      // do not called this from an effect or from something that is called from an effect
-      const newMode = !this.gathererControlsPublishService.manualEditModeSignal();
-      this.gathererControlsPublishService.publishManualEditMode(newMode);
-    }
+    // toggleManualEditControl(): void {
+    //   // do not called this from an effect or from something that is called from an effect
+    //   const newMode = !this.gathererControlsPublishService.manualEditModeSignal();
+    //   this.gathererControlsPublishService.publishManualEditMode(newMode);
+    // }
 
 }
