@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { CommandPublishService } from '../../../services/command-publish.service';
+import { FlashcardService } from '../../../services/flashcard.service';
 
 @Component({
   selector: 'app-controls',
@@ -21,6 +22,7 @@ import { CommandPublishService } from '../../../services/command-publish.service
 })
 export class Controls {
   commandPublishService: CommandPublishService = inject(CommandPublishService);
+  flashcardService: FlashcardService = inject(FlashcardService);
 
   selectPrompt(): void
   {
@@ -33,4 +35,5 @@ export class Controls {
     // ☎️ 
     this.commandPublishService.publishSignal("response");
   }
+
 }

@@ -1,0 +1,1 @@
+export type EditorInputType = 'Prompt' | 'Response';

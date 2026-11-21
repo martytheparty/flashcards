@@ -11,7 +11,15 @@
     (click)="selectResponse()"
     matButton="outlined"
     >Select Response</button>
-    <button matButton="outlined">Create Response</button>
+    <button 
+    matButton="outlined"
+    [disabled]="
+    (
+        flashcardService.currentPrompt().length === 0 || 
+        flashcardService.currentResponse().length === 0
+    )"
+    (click)="flashcardService.createFlashcardRequest()"
+    >Create Flashcard</button>
     <button matButton="outlined">Import</button>
     <button matButton="outlined">Export</button>
 </mat-toolbar>

@@ -1,7 +1,8 @@
 <div class="gatherer">
         <app-gatherer-editor-component
         [userText]="currentVoiceText" 
-        [class]="{'hidden': !gathererControlsPublishService.manualEditModeSignal()}"></app-gatherer-editor-component>
+        collectionType="Prompt"
+        ></app-gatherer-editor-component>
     @if (
         this.voiceRecognitionService.voiceRecognitionTranscriptsSignal().length > 0
     ) {
@@ -9,6 +10,3 @@
     }
     <app-gatherer-controls></app-gatherer-controls>
 </div>
-
-
-    

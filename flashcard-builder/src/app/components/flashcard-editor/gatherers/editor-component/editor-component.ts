@@ -2,7 +2,9 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  inject,
   input,
+  InputSignal,
   OnChanges,
   SimpleChanges,
   ViewChild
@@ -18,6 +20,8 @@ import * as MONACO from 'monaco-editor';
 // These imports depend on monaco-workers.d.ts, which declares the TypeScript module types for ?worker imports.
 import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
 import JsonWorker from 'monaco-editor/language/json/json.worker.js?worker';
+import { FlashcardService } from '../../../../services/flashcard.service';
+import { EditorInputType } from '../../../../types/types/editor-input.types';
 
 
 
@@ -31,8 +35,11 @@ export class GathererEditorComponent implements AfterViewInit, OnChanges {
 
   @ViewChild('editor', { static: true }) private editorElement!: ElementRef<HTMLDivElement>;
 
+  flashcardService: FlashcardService = inject(FlashcardService);
+
   private editor!: MONACO.editor.IStandaloneCodeEditor;
   userText = input.required<string>();
+  collectionType: InputSignal<EditorInputType> = input.required<EditorInputType>();
 
   ngAfterViewInit(): void {
     (globalThis as any).MonacoEnvironment = {
@@ -54,6 +61,12 @@ export class GathererEditorComponent implements AfterViewInit, OnChanges {
           automaticLayout: true
         }
       );
+
+      this.editor.onDidChangeModelContent((e: MONACO.editor.IModelContentChangedEvent) => {
+          const text: string = this.editor.getValue();
+
+          this.flashcardService.currentEdit(text, this.collectionType());
+      })
   }
 
   ngOnChanges(changes: SimpleChanges): void {

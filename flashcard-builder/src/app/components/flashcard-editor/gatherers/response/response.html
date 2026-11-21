@@ -1,7 +1,7 @@
 <div class="gatherer">
     <app-gatherer-editor-component
         [userText]="currentVoiceText"
-        [class]="{'hidden': !gathererControlsPublishService.manualEditModeSignal()}"
+        collectionType="Response"
         ></app-gatherer-editor-component>
     @if (
         this.voiceRecognitionService.voiceRecognitionTranscriptsSignal().length > 0

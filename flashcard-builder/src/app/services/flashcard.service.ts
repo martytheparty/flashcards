@@ -1,5 +1,13 @@
-import { signal, Signal, Service, WritableSignal } from '@angular/core';
+import { 
+    effect,
+    signal,
+    Signal,
+    Service,
+    WritableSignal,
+    untracked
+} from '@angular/core';
 import { FlashCard } from '../types/interfaces/voice-recognition.interfaces';
+import { EditorInputType } from '../types/types/editor-input.types';
 
 @Service()
 export class FlashcardService {
@@ -12,10 +20,50 @@ export class FlashcardService {
     private _currentResponse: WritableSignal<string> = signal('');
     readonly currentResponse: Signal<string> = this._currentResponse.asReadonly();
 
+    private _createFlashcardSignal: WritableSignal<number> = signal(0);
+    readonly createFlashcardSignal: Signal<number> = this._createFlashcardSignal.asReadonly();
 
+    constructor() {
+        effect( () => {
+            this.createFromCurrent();
+        } );
+    }
+
+    createFromCurrent(): void {
+        console.log("CREATE FROM CURRENT", this.createFlashcardSignal());
+        if (this.createFlashcardSignal() > 0) {
+            untracked(() => {
+                this.createFlashcard(this.currentPrompt(), this.currentResponse());
+            });
+        }
+    }
+
+
+    createFlashcardRequest(): void {
+        this._createFlashcardSignal.update(currentCount => {
+                const newCount = currentCount + 1;
+                return newCount;
+            });
+    }
+
+    currentEdit(value: string, editorInputType: EditorInputType): void {
+        if (editorInputType === 'Prompt') {
+            this.currentEditPrompt(value);
+        } else if (editorInputType === 'Response') {
+            this.currentEditResponse(value);
+        }
+    }
+
+    currentEditPrompt(prompt: string): void {
+        this._currentPrompt.set(prompt);
+    }
+
+    currentEditResponse(response: string): void {
+        this._currentResponse.set(response);
+    }
 
     createFlashcard(question: string, answer: string): void {
-        const flashcards: FlashCard[] = this._flashcardList();
+        const flashcards: FlashCard[] = untracked(() => this.flashcardList());
         let position: number = 0;
 
         for (position = 0; position <= flashcards.length; position++) {
@@ -44,45 +92,6 @@ export class FlashcardService {
 
     addFlashcard(flashcard: FlashCard): void {
         this._flashcardList.update(flashcards => [...flashcards, flashcard]);
-    }
-
-    deleteFlashcard(position: number): void {
-        this._flashcardList.update(
-            (flashcards: FlashCard[]) =>
-            {
-                return flashcards
-                .filter(card => card.position !== position)
-                .map((card, i) => ({ ...card, position: i }))
-            }
-        );
-    }
-
-    editFlashcard(flashcard: FlashCard): void {
-        this._flashcardList.update(list => {
-            const newList: FlashCard[] = [];
-
-            for (const card of list) {
-                if (card.position === flashcard.position) {
-                    newList.push(flashcard);
-                } else {
-                    newList.push(card);
-                }
-            }
-
-            return newList;
-        });
-    }
-
-    createFromCurrent(): void {
-        this.createFlashcard(this.currentPrompt(), this.currentResponse());
-    }
-
-    currentEditPrompt(prompt: string): void {
-        this._currentPrompt.set(prompt);
-    }
-
-    currentEditResponse(response: string): void {
-        this._currentPrompt.set(response);
     }
 
 }
