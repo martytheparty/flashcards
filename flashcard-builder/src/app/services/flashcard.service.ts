@@ -93,4 +93,11 @@ export class FlashcardService {
         this._flashcardList.update(flashcards => [...flashcards, flashcard]);
     }
 
+    deleteFlashcard(flashcard: FlashCard): void {
+        const updatedFlashcards = this._flashcardList()
+            .filter(card => card.position !== flashcard.position);
+
+        this._flashcardList.set(updatedFlashcards);
+    }
+
 }
