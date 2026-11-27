@@ -30,7 +30,6 @@ export class FlashcardService {
     }
 
     createFromCurrent(): void {
-        console.log("CREATE FROM CURRENT", this.createFlashcardSignal());
         if (this.createFlashcardSignal() > 0) {
             untracked(() => {
                 this.createFlashcard(this.currentPrompt(), this.currentResponse());

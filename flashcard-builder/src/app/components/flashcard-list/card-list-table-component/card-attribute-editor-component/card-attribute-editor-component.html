@@ -1,0 +1,17 @@
+<span
+    #info
+    class="card-info"
+    [class.hidden]="entryModesSignal()"
+    (click)="editFlashcard()"
+>
+    {{getContent()}}
+</span>
+<!-- I NEED TO CREAT A HIDDEN TEXT AREA THAT IS DISPLAYED THEN THE QUESTION OR ANSWER IS CLICKED -->
+ <textarea 
+    #updateElement
+    [class.show]="entryModesSignal()"
+    (blur)="hideInputElement()"
+    [value]="getContent()"
+    (keyup)="updateContent(updateElement.value)"
+ >
+ </textarea>
