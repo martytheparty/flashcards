@@ -1,5 +1,6 @@
 import { 
     effect,
+    inject,
     signal,
     Signal,
     Service,
@@ -8,6 +9,7 @@ import {
 } from '@angular/core';
 import { FlashCard } from '../types/interfaces/voice-recognition.interfaces';
 import { EditorInputType } from '../types/types/editor-input.types';
+import { CommandPublishService } from './command-publish.service';
 
 @Service()
 export class FlashcardService {
@@ -23,18 +25,44 @@ export class FlashcardService {
     private _createFlashcardSignal: WritableSignal<number> = signal(0);
     readonly createFlashcardSignal: Signal<number> = this._createFlashcardSignal.asReadonly();
 
+    // Dependencies
+    private commandPublishService: CommandPublishService = inject(CommandPublishService);
+
+    // Internal State
+    private createFlashedPublishCount = 0;  // The number of times this service has created a flashcard
+    private exportRequestCount = 0; // The number of times this service has performed an export
+
     constructor() {
         effect( () => {
-            this.createFromCurrent();
+            this.registerEffects();
+
+            untracked(() => { // Prevents Tracking 
+                this.createFlashCardFromCurrent();
+                this.exportCurrentList();
+             })
         } );
     }
 
-    createFromCurrent(): void {
-        if (this.createFlashcardSignal() > 0) {
-            untracked(() => {
-                this.createFlashcard(this.currentPrompt(), this.currentResponse());
-            });
+    registerEffects(): void {
+        this.createFlashcardSignal(); // run the effect anytime the create a flashcard is executed
+        this.commandPublishService.exportRequestSignal(); // run the effect anytime the publish export is executed
+    }
+
+    createFlashCardFromCurrent(): void {
+        if (this.createFlashcardSignal() > this.createFlashedPublishCount) { // 💂guard against non-relevent effect signals
+            this.createFlashedPublishCount = this.createFlashcardSignal();
+            this.createFlashcard(this.currentPrompt(), this.currentResponse());
         }
+    }
+
+    exportCurrentList(): void {
+        if (this.commandPublishService.exportRequestSignal() > this.exportRequestCount) { // 💂guard against non-relevent effect signals
+            this.exportRequestCount = this.commandPublishService.exportRequestSignal();
+            const json: FlashCard[] = this.flashcardList();
+            const fileName = "flashcards.json";
+            this.downloadJson(json, fileName);
+        }
+
     }
 
 
@@ -98,6 +126,24 @@ export class FlashcardService {
             .filter(card => card.position !== flashcard.position);
 
         this._flashcardList.set(updatedFlashcards);
+    }
+
+    downloadJson(json: object, fileName: string): void {
+        const jsonString = JSON.stringify(json, null, 4);
+        const blob = new Blob(
+            [jsonString],
+            { type: 'application/json' }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const anchorElement = document.createElement('a');
+
+        anchorElement.href = url;
+        anchorElement.download = fileName;
+
+        anchorElement.click();
+
+        URL.revokeObjectURL(url);
     }
 
 }
