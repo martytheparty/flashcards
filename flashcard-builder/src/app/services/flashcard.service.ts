@@ -31,6 +31,8 @@ export class FlashcardService {
     // Internal State
     private createFlashedPublishCount = 0;  // The number of times this service has created a flashcard
     private exportRequestCount = 0; // The number of times this service has performed an export
+    private importRequestCount = 0; // The number of times this service has performed an import
+    private processImportCount = 0; // The number of times a file was imported
 
     constructor() {
         effect( () => {
@@ -39,6 +41,8 @@ export class FlashcardService {
             untracked(() => { // Prevents Tracking 
                 this.createFlashCardFromCurrent();
                 this.exportCurrentList();
+                this.importCurrentList();
+                this.processImportFile();
              })
         } );
     }
@@ -46,6 +50,31 @@ export class FlashcardService {
     registerEffects(): void {
         this.createFlashcardSignal(); // run the effect anytime the create a flashcard is executed
         this.commandPublishService.exportRequestSignal(); // run the effect anytime the publish export is executed
+        this.commandPublishService.importRequestSignal(); // run the effect anytime the import export is executed
+        this.commandPublishService.importResultsSignalCount() // run the effect anytime the results from an import has happenned
+    }
+
+    processImportFile(): void {
+        if (this.commandPublishService.importResultsSignalCount() > this.processImportCount) { // 💂guard against non-relevent effect signals
+            this.processImportCount = this.commandPublishService.importResultsSignalCount();
+            const reader: FileReader | undefined = this.commandPublishService.importResultsSignal();
+            
+            if (reader) {
+                    try {
+                        const imported: unknown = JSON.parse(String(reader.result));
+                        if (!Array.isArray(imported) || !imported.every(card =>
+                            card !== null && typeof card === 'object' &&
+                            typeof card.position === 'number' &&
+                            typeof card.question === 'string' &&
+                            typeof card.answer === 'string'
+                        )) return;
+
+                        this._flashcardList.set(imported as FlashCard[]);
+                    } catch {
+                        // Ignore files that do not contain valid flashcard JSON.
+                    }
+            }
+        }
     }
 
     createFlashCardFromCurrent(): void {
@@ -62,9 +91,26 @@ export class FlashcardService {
             const fileName = "flashcards.json";
             this.downloadJson(json, fileName);
         }
-
     }
 
+    importCurrentList(): void {
+        if (this.commandPublishService.importRequestSignal() > this.importRequestCount) { // 💂guard against non-relevent effect signals
+            this.importRequestCount = this.commandPublishService.importRequestSignal();
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.json,application/json';
+            fileInput.addEventListener('change', () => {
+                const file = fileInput.files?.[0];
+                if (!file) return;
+                const reader: FileReader = new FileReader();
+                reader.addEventListener('load', () => {
+                   this.commandPublishService.setImportResults(reader);
+                });
+                reader.readAsText(file);
+            }, { once: true });
+            fileInput.click();
+        }
+    }
 
     createFlashcardRequest(): void {
         this._createFlashcardSignal.update(currentCount => {
@@ -140,7 +186,6 @@ export class FlashcardService {
 
         anchorElement.href = url;
         anchorElement.download = fileName;
-
         anchorElement.click();
 
         URL.revokeObjectURL(url);

@@ -20,7 +20,10 @@
     )"
     (click)="flashcardService.createFlashcardRequest()"
     >Create Flashcard</button>
-    <button matButton="outlined">Import</button>
+    <button
+        (click)="commandPublishService.publishImportRequest()" 
+        matButton="outlined"
+    >Import</button>
     <button 
         (click)="commandPublishService.publishExportRequest()" 
         matButton="outlined"
