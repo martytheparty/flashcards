@@ -23,6 +23,13 @@ export class CommandPublishService {
   private _importResultsSignalCount: WritableSignal<number> = signal<number>(0);
   readonly importResultsSignalCount: Signal<number> = this._importResultsSignalCount.asReadonly();
 
+  private _showEditorsSignal: WritableSignal<boolean> = signal<boolean>(true);
+  readonly showEditorsSignal: Signal<boolean> = this._showEditorsSignal.asReadonly();
+
+  toggleShowEditor(): void {
+    this._showEditorsSignal.update( (show: boolean) => !show );
+  }
+
   publishExportRequest(): void {
     this._exportRequestSignal.update( (currentCount: number) => currentCount + 1 );
   }

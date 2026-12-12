@@ -1,5 +1,8 @@
 <app-controls></app-controls>
-<div class="flashcard-container">
+<div 
+        class="flashcard-container"
+        [class]="{hidden: !commandPublishService.showEditorsSignal()}
+">
         <app-prompt 
         [class]="commandPublishService.commandMessage()" 
         class="panel prompt-panel"

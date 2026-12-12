@@ -1,6 +1,12 @@
 <mat-toolbar>
     <button 
     [class]="commandPublishService.commandMessage()"
+    class="hide-editors-button" 
+    matButton="outlined" 
+    (click)="commandPublishService.toggleShowEditor()"
+    >Toggle Editor View</button>
+    <button 
+    [class]="commandPublishService.commandMessage()"
     class="prompt-button" 
     matButton="outlined" 
     (click)="selectPrompt()"
